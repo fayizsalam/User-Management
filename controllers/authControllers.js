@@ -45,6 +45,8 @@ exports.postLogin = async (req, res) => {
             return res.status(400).send(`Invalid email or password`)
         }
 
+        req.session.user=true;
+
         res.redirect('/home')
     } catch (err) {
         console.log(`Server Error,${err}`)
@@ -52,5 +54,6 @@ exports.postLogin = async (req, res) => {
 }
 
 exports.Logout = (req, res) => {
-    res.render('login')
+    req.session.user=null
+    res.redirect('/login')
 }
