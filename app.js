@@ -1,8 +1,11 @@
 const express=require('express')
 require('dotenv').config()
-const routes=require('./routes/auth')
 const path=require('path')
+const routes=require('./routes/auth')
+const dbconnect=require('./db/connectDB')
+
 const app=express()
+dbconnect()
 
 //EJS settings
 app.set('view engine','ejs')
