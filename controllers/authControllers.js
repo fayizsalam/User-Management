@@ -1,3 +1,5 @@
+const User=require('../models/user')
+
 exports.getHome=(req,res)=>{
     res.render('home')
 }
