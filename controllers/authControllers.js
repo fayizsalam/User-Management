@@ -1,36 +1,56 @@
-const User=require('../models/user')
-const bcrypt=require('bcrypt')
+const User = require('../models/user')
+const bcrypt = require('bcrypt')
 
-exports.getHome=(req,res)=>{
-    res.render('home',{title:'Welcome',message:'This is homepage'})
+exports.getHome = (req, res) => {
+    res.render('home', { title: 'Welcome', message: 'This is homepage' })
 }
 
-exports.getSignup=(req,res)=>{
+exports.getSignup = (req, res) => {
     res.render('signup')
 }
-exports.postSignup=async(req,res)=>{
-    const {name,email,password}=req.body
-    const existUser= await User.findOne({email})
+exports.postSignup = async (req, res) => {
+    try {
+        const { name, email, password } = req.body
+        const existUser = await User.findOne({ email })
 
-    if(existUser){
-        return res.status(400).send(`Invalid email or password`)
+        if (existUser) {
+            return res.status(400).send(`Invalid email or password`)
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10)
+
+        const user = new User({ name, email, password: hashedPassword })
+        await user.save()
+
+        res.render('login')
+    } catch (err) {
+        console.log(`Server Error,${err}`)
     }
+}
 
-    const hashedPassword= await bcrypt.hash(password,10)
-    
-    const user= new User({name,email,password:hashedPassword})
-    await user.save()
-
+exports.getLogin = (req, res) => {
     res.render('login')
 }
+exports.postLogin = async (req, res) => {
+    try {
+        const { email, password } = req.body
 
-exports.getLogin=(req,res)=>{
-    res.render('login')
-}
-exports.postLogin=(req,res)=>{
-    res.redirect('/home')
+        const user =await User.findOne({ email })
+        if(!user){
+            return res.status(400).send(`Invalid email or password`)
+        }
+
+        const isMatch = await bcrypt.compare(password, user.password)
+        if (!isMatch) {
+            return res.status(400).send(`Invalid email or password`)
+        }
+
+        res.redirect('/home')
+    } catch (err) {
+        console.log(`Server Error,${err}`)
+    }
 }
 
-exports.Logout=(req,res)=>{
+exports.Logout = (req, res) => {
     res.render('login')
 }
