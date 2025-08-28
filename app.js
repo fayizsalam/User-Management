@@ -4,7 +4,7 @@ const path=require('path')
 const session=require('express-session')
 const nocache=require('nocache')
 const mongoStore=require('connect-mongo')
-const routes=require('./routes/auth')
+const routes=require('./routes/userAuth')
 const dbconnect=require('./db/connectDB')
 const MongoStore = require('connect-mongo')
 
@@ -18,6 +18,7 @@ app.set('views',path.join(__dirname,'views'))
 //Middleware
 app.use(express.urlencoded({extended:true}))
 app.use(express.json())
+app.use(express.static(path.join(__dirname,'public')))
 
 //Session & nocache
 app.use(nocache())
