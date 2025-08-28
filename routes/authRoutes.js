@@ -2,23 +2,24 @@ const express=require('express')
 const router=express.Router()
 const userController=require('../controllers/userControllers')
 const adminController=require('../controllers/adminControllers')
-const sessionAuth=require('../middleware/sessionAuth')
+const userSessionAuth=require('../middleware/userSessionAuth')
+const adminSessionAuth=require('../middleware/adminSessionAuth')
 
 //User
-router.get('/home',sessionAuth.checkSession,userController.getHome)
+router.get('/home',userSessionAuth.checkSession,userController.getHome)
 
-router.get('/signup',sessionAuth.isLogin,userController.getSignup)
+router.get('/signup',userSessionAuth.isLogin,userController.getSignup)
 router.post('/signup',userController.postSignup)
 
-router.get('/login',sessionAuth.isLogin,userController.getLogin)
+router.get('/login',userSessionAuth.isLogin,userController.getLogin)
 router.post('/login',userController.postLogin)
 
-router.get('/logout',sessionAuth.checkSession,userController.Logout)
+router.get('/logout',userSessionAuth.checkSession,userController.Logout)
 
 //Admin
-router.get('/admin/dashboard',adminController.getdashboard)
+router.get('/admin/dashboard',adminSessionAuth.checkSession,adminController.getdashboard)
 
-router.get('/admin/login',adminController.getlogin)
+router.get('/admin/login',adminSessionAuth.isLogin,adminController.getlogin)
 router.post('/admin/login',adminController.postlogin)
 
 router.get('/admin/logout',adminController.getlogout)

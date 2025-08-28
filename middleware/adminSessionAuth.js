@@ -1,0 +1,21 @@
+const checkSession=(req,res,next)=>{
+    if(req.session.user){
+        next();
+    }else{
+        res.redirect('/admin/login')
+    }
+}
+
+const isLogin=(req,res,next)=>{
+    if(req.session.user){
+        res.redirect('/admin/dashboard')
+    }else{
+        next();
+    }
+}
+
+module.exports={
+    checkSession,
+    isLogin
+}
+

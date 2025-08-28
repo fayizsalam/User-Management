@@ -6,8 +6,9 @@ exports.getlogin=(req,res)=>{
 }
 
 exports.postlogin=(req,res)=>{
-    const {username,password}=req.body
-    console.log(username,password)
+
+    req.session.user=true;
+
     res.redirect('/admin/dashboard')
 }
 
@@ -16,5 +17,6 @@ exports.getdashboard=(req,res)=>{
 }
 
 exports.getlogout=(req,res)=>{
+    req.session.user=null
     res.redirect('/admin/login')
 }
