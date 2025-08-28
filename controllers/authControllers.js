@@ -35,8 +35,8 @@ exports.postLogin = async (req, res) => {
     try {
         const { email, password } = req.body
 
-        const user =await User.findOne({ email })
-        if(!user){
+        const user = await User.findOne({ email })
+        if (!user) {
             return res.status(400).send(`Invalid email or password`)
         }
 
@@ -45,15 +45,18 @@ exports.postLogin = async (req, res) => {
             return res.status(400).send(`Invalid email or password`)
         }
 
-        req.session.user=true;
+        req.session.user={name:user._id, email:user.email}
+        await req.session.save(err => {
+            if (err) return res.status(500).send(`Session save failed`)
+            res.redirect('/home')
+        })
 
-        res.redirect('/home')
     } catch (err) {
         console.log(`Server Error,${err}`)
     }
 }
 
 exports.Logout = (req, res) => {
-    req.session.user=null
+    req.session.user = null
     res.redirect('/login')
 }

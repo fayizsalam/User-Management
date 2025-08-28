@@ -3,8 +3,10 @@ require('dotenv').config()
 const path=require('path')
 const session=require('express-session')
 const nocache=require('nocache')
+const mongoStore=require('connect-mongo')
 const routes=require('./routes/auth')
 const dbconnect=require('./db/connectDB')
+const MongoStore = require('connect-mongo')
 
 const app=express()
 dbconnect()
@@ -20,9 +22,13 @@ app.use(express.json())
 //Session & nocache
 app.use(nocache())
 app.use(session({
-    secret:'secretkey',
+    secret:process.env.SESSION_SECRET,
     resave:false,
     saveUninitialized:true,
+    store:MongoStore.create({
+        mongoUrl:'mongodb://localhost:27017/userDB',
+        collectionName:'sessions'
+    }),
     cookie:{
         maxAge:1000*60*60*24
     }
