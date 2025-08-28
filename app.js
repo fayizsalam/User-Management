@@ -3,22 +3,25 @@ require('dotenv').config()
 const path=require('path')
 const session=require('express-session')
 const nocache=require('nocache')
-const mongoStore=require('connect-mongo')
-const routes=require('./routes/userAuth')
+require('connect-mongo')
+const routes=require('./routes/authRoutes')
 const dbconnect=require('./db/connectDB')
 const MongoStore = require('connect-mongo')
 
 const app=express()
 dbconnect()
 
+
 //EJS settings
 app.set('view engine','ejs')
 app.set('views',path.join(__dirname,'views'))
+
 
 //Middleware
 app.use(express.urlencoded({extended:true}))
 app.use(express.json())
 app.use(express.static(path.join(__dirname,'public')))
+
 
 //Session & nocache
 app.use(nocache())
@@ -35,8 +38,11 @@ app.use(session({
     }
 }))
 
+
 //Routes
 app.use('/',routes)
+
+
 
 const PORT=process.env.PORT||6002
 app.listen(PORT,()=>console.log(`Server Started: ${PORT}`))
