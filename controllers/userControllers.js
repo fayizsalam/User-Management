@@ -1,4 +1,4 @@
-const User = require('../models/user')
+const User = require('../models/User')
 const bcrypt = require('bcrypt')
 
 exports.getHome = async(req, res) => {
@@ -20,7 +20,7 @@ exports.postSignup = async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 10)
 
-        const user = new User({ name, email, password: hashedPassword })
+        const user = new User({ name, email, password: hashedPassword, role:'user' })
         await user.save()
 
         res.render('user/login')
@@ -48,7 +48,7 @@ exports.postLogin = async (req, res) => {
 
         req.session.user={name:user._id, email:user.email, name:user.name}
         await req.session.save(err => {
-            if (err) return res.status(500).send(`Session save failed`)
+            if (err) return res.status(500).send(`Create Session failed`)
             res.redirect('/home')
         })
 
