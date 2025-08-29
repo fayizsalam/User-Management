@@ -4,7 +4,8 @@ const path=require('path')
 const session=require('express-session')
 const nocache=require('nocache')
 require('connect-mongo')
-const routes=require('./routes/authRoutes')
+const userRoutes = require('./routes/userRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 const dbconnect=require('./db/connectDB')
 const MongoStore = require('connect-mongo')
 
@@ -40,7 +41,8 @@ app.use(session({
 
 
 //Routes
-app.use('/',routes)
+app.use('/',userRoutes)
+app.use('/admin',adminRoutes)
 
 
 
