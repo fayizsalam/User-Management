@@ -1,24 +1,25 @@
+const { name } = require('ejs');
 const User = require('../models/User')
-const bcrypt=require('bcrypt')
+const bcrypt = require('bcrypt')
 
 //Admin Signup
-exports.getsignup=(req,res)=>{
-    
+exports.getsignup = (req, res) => {
+
     res.render('admin/signup')
 }
 
 exports.postsignup = async (req, res) => {
- 
-    const {name,email,password}=req.body
 
-    const existAdmin= await User.findOne({email,role:'admin'})
-    if(existAdmin){
+    const { name, email, password } = req.body
+
+    const existAdmin = await User.findOne({ email, role: 'admin' })
+    if (existAdmin) {
         return res.status(400).send(`Invalid email or password`)
     }
 
-    const hashedPassword=await bcrypt.hash(password,12)
+    const hashedPassword = await bcrypt.hash(password, 12)
 
-    const admin= new User({name,email,password:hashedPassword,role:'admin'})
+    const admin = new User({ name, email, password: hashedPassword, role: 'admin' })
     await admin.save();
     res.redirect('/admin/login')
 };
@@ -29,34 +30,57 @@ exports.getlogin = (req, res) => {
 }
 
 
-exports.postlogin = async(req, res) => {
-    try{
+exports.postlogin = async (req, res) => {
+    try {
 
-    const {email,password}=req.body
+        const { email, password } = req.body
 
-    const Admin= await User.findOne({email,role:'admin'})
-    if(!Admin){
-        return res.status(400).send(`User not found`)
+        const admin = await User.findOne({ email, role: 'admin' })
+        if (!admin) {
+            return res.status(400).send(`User not found`)
+        }
+
+        const isMatch = await bcrypt.compare(password, admin.password)
+        if (!isMatch) {
+            return res.status(400).send(`Invalid  password`)
+        }
+
+        req.session.user = { name: admin._id, emial: admin.email, name: admin.name }
+
+        res.redirect('/admin/dashboard')
+    } catch (err) {
+        console.log(`Server Error,${err}`)
     }
-
-    const isMatch= await bcrypt.compare(password,Admin.password)
-    if(!isMatch){
-        return res.status(400).send(`Invalid  password`)
-    }
-    
-    req.session.user = {name:Admin._id,emial:Admin.email,name:Admin.name}
-
-    res.redirect('/admin/dashboard')
-}catch(err){
-    console.log(`Server Error,${err}`)
-}
 }
 
 //Admin Dashboard
-exports.getdashboard = (req, res) => {
+exports.getdashboard = async (req, res) => {
+  try {
+    const q = req.query.q; // search query
+    let query = {};
+
+    if (q) {
+      query = {
+        $or: [
+          { name: { $regex: q, $options: "i" } },   // case-insensitive
+          { email: { $regex: q, $options: "i" } }
+        ]
+      };
+    }
+
+    const users = await User.find(query);
     const name=req.session.user.name
-    res.render('admin/dashboard', { message: `${name}` })
-}
+
+    res.render("admin/dashboard", {msg:name,
+      users: users,
+      q: q // pass query back to EJS for input value
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Server Error");
+  }
+};
+
 
 //Admin Logout
 exports.getlogout = (req, res) => {
