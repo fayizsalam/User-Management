@@ -16,5 +16,16 @@ router.route('/login')
 
 router.get('/logout',adminController.getlogout)
 
+//Admin - User: Add, Edit, Delete 
+
+router.route('/add-user')
+.post(adminController.postAddUser)
+
+router.route('/edit-user/:id')
+.post(adminController.postEditUser)
+
+router.route('/delete-user/:id')
+.post(adminController.postDeleteUser)
+
 
 module.exports=router

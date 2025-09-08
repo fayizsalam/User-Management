@@ -6,6 +6,9 @@
   <title>Admin Dashboard</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
 </head>
 <style>
   body {
@@ -33,18 +36,60 @@
   </div>
 
 
-  <!-- Search  -->
-  <div>
-    <form method="GET" action="/admin/dashboard" class=" d-flex justify-content-center text-center"
-      style="width: 700px; height: 50px; margin-left: 400px;">
-      <input type="text" name="q" class="form-control me-3" placeholder="Search by name or email"
-        value="<%= typeof q !== 'undefined' ? q : '' %>">
-      <button type="submit" class="btn btn-primary me-2">Search</button>
-      <a href="/admin/dashboard" class="btn btn-secondary align-items-center">Clear</a>
-      <button type="button" class="btn btn-success" style="width: 150px; margin-left: 10px;">Add User</button>
+  <!-- Search and Add the Users -->
+
+  <div class=" d-flex justify-content-center text-center" style="width: 700px; height: 50px; margin-left: 400px;">
+
+    <form method="GET" action="/admin/dashboard" class="d-flex align-items-center" style="gap: 10px;">
+      <input type="text" name="q" class="form-control me-3" style="height: 50px; width: 400px;"
+        placeholder="Search by name or email" value="<%= typeof q !== 'undefined' ? q : '' %>">
+      <button type="submit" class="btn btn-primary me-2" style="height: 50px;">Search</button>
+      <a href="/admin/dashboard" class="btn btn-secondary align-items-center" style="height: 50px;">Clear</a>
     </form>
-    
-    
+
+    <!--Add User Button trigger modal -->
+    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addUserModal"
+      style="width: 150px; margin-left: 10px;">
+      Add User
+    </button>
+
+    <!--Add Modal -->
+    <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Add New User</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form action="/admin/add-user" method="post" class="">
+              <!-- Username -->
+              <div class="d-flex align-items-center mb-3">
+                <label class="form-label " style="width: 100px;">Username</label>
+                <input type="text" class="form-control" name="name" placeholder="Enter username" required>
+              </div>
+
+              <!-- Email -->
+              <div class="d-flex align-items-center mb-3">
+                <label class="form-label " style="width: 100px;">Email</label>
+                <input type="email" class="form-control" name="email" placeholder="Enter email" required>
+              </div>
+
+              <!-- Password -->
+              <div class="d-flex align-items-center mb-3">
+                <label class="form-label " style="width: 100px;">Password</label>
+                <input type="password" class="form-control" name="password" placeholder="Enter password" required>
+              </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
   </div>
 
 
@@ -73,8 +118,81 @@
               <%= user.email %>
             </td>
             <td class="">
-              <button type="button" class="btn btn-warning">Edit</button>
-              <button type="button" class="btn btn-danger">Delete</button>
+
+              <!--Add User Button trigger modal -->
+              <button type="button" class="btn btn-warning" data-bs-toggle="modal"
+                data-bs-target="#editUserModal<%= user._id %>" style="width: 100px; margin-left: 10px;">
+                Edit
+              </button>
+              <!--User Edit Modal -->
+              <div class="modal fade" id="editUserModal<%= user._id %>" tabindex="-1"
+                aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="exampleModalLabel">Edit User</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <form action="/admin/edit-user/<%= user._id %>" method="post">
+                        <!-- Username -->
+                        <div class="d-flex align-items-center mb-3">
+                          <label class="form-label " style="width: 100px;">Username</label>
+                          <input type="text" class="form-control" name="name" placeholder="Enter username"
+                            value="<%= user.name %>" required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="d-flex align-items-center mb-3">
+                          <label class="form-label " style="width: 100px;">Email</label>
+                          <input type="email" class="form-control" name="email" placeholder="Enter email"
+                            value="<%= user.email %>" required>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="d-flex align-items-center mb-3">
+                          <label class="form-label " style="width: 100px;">Password</label>
+                          <input type="password" class="form-control" name="password" placeholder="Enter password"
+                            required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                      <button type="submit" class="btn btn-primary">Save changes</button>
+                    </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal<%=user._id%>">
+                Delete
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="deleteModal<%=user._id%>" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="exampleModalLabel">Delete User</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      Are you sure you want to delete the user: <strong><%= user.name %></strong>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                      <form action="/admin/delete-user/<%=user._id%>" method="post">
+                        <button type="submit" class="btn btn-primary">Yes</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- <button type="button" class="btn btn-danger">Delete</button> -->
             </td>
           </tr>
           <% }) %>
@@ -82,6 +200,10 @@
 
     </table>
   </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-gmMtnQ9Q+ikgWJv9F0AGy2B9ZQY97dV5O4o5D0LZrU2UnBv7kZC0tS0gOEa+cNVO"
+    crossorigin="anonymous"></script>
 
 
 </body>
