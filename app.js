@@ -3,7 +3,7 @@ require('dotenv').config()
 const path=require('path')
 const session=require('express-session')
 const nocache=require('nocache')
-require('connect-mongo')
+const flash =require('connect-flash')
 const userRoutes = require('./routes/userRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const dbconnect=require('./db/connectDB')
@@ -38,6 +38,16 @@ app.use(session({
         maxAge:1000*60*60*24
     }
 }))
+
+//Flash
+app.use(flash())
+
+// Pass flash messages to all views
+app.use((req, res, next) => {
+  res.locals.success_msg = req.flash('success_msg');
+  res.locals.error_msg = req.flash('error_msg');
+  next();
+});
 
 
 //Routes
