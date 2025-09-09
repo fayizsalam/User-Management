@@ -19,37 +19,41 @@
 </style>
 
 <body>
-  <nav class="navbar bg-dark-subtle text-info-emphasis" data-bs-theme="dark">
+  <nav class="navbar bg-dark text-white" data-bs-theme="dark">
     <div class="container-fluid">
       <a class="navbar-brand">
-        <h5 class="d-flex align-items-end text-white text-center mt-4">Welcome <%= msg %>
+        <h5 class="d-flex align-items-end text-white text-center mt-4">
+          Welcome <%= msg %>
         </h5>
       </a>
       <a class="navbar-brand">
-        <h2 class="mx-auto text-light">Admin dashboard</h2>
+        <h2 class="mx-auto text-info">Admin Dashboard</h2>
       </a>
-      <a href="/admin/logout" class="btn btn-danger" style="margin-right: 50px;">Logout</a>
+      <a href="/admin/logout" class="btn btn-outline-danger me-3">Logout</a>
     </div>
   </nav>
 
-  
+
+
+
 
   <div class="p-4">
-    <% if(success_msg && success_msg.length > 0) { %>
-  <div class="alert alert-success">
-    <%= success_msg %>
-    <button type="button" class="btn-close text-end" data-bs-dismiss="alert" ></button>
-  </div>
-<% } %>
-
-<% if(error_msg && error_msg.length > 0) { %>
-  <div class="alert alert-danger">
-    <%= error_msg %>
-    <button type="button" class="btn-close " data-bs-dismiss="alert" aria-label="Close"></button>
-  </div>
-<% } %>
-
     <h3 class="text-dark-emphasis">User Managemant</h3>
+    <% if(success_msg && success_msg.length> 0) { %>
+      <div class="alert alert-success">
+        <%= success_msg %>
+          <button type="button" class="btn-close text-end" data-bs-dismiss="alert"></button>
+      </div>
+      <% } %>
+
+        <% if(error_msg && error_msg.length> 0) { %>
+          <div class="alert alert-danger">
+            <%= error_msg %>
+              <button type="button" class="btn-close " data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          <% } %>
+
+            
   </div>
 
 
@@ -101,7 +105,7 @@
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            <button type="submit" class="btn btn-primary">Save changes</button>
+            <button type="submit" class="btn btn-primary">Add</button>
           </div>
           </form>
         </div>
@@ -197,12 +201,12 @@
                 <div class="modal-dialog">
                   <div class="modal-content">
                     <div class="modal-header">
-                      <h1 class="modal-title fs-5" id="exampleModalLabel">Delete User</h1>
+                      <h1 class="modal-title fs-5 text-danger" id="exampleModalLabel">Delete User !</h1>
                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      Are you sure you want to delete the user: <strong>
-                        <%= user.name %>
+                      <h6>Are you sure you want to delete the user:</h6> <strong>
+                        <%= user.email %>
                       </strong>
                     </div>
                     <div class="modal-footer">

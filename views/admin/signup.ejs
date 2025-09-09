@@ -21,6 +21,11 @@
             Create Account
         </div>
 
+        <% if(errors) { %>
+            <div class="alert alert-danger">
+                <%= errors %>
+            </div>
+        <% } %>    
         <form action="/admin/signup" method="post" class="p-3 mt-3">
             <div class="form-field d-flex align-items-center">
                 <span class="far fa-user"></span>

@@ -24,7 +24,7 @@ app.use(express.json())
 app.use(express.static(path.join(__dirname,'public')))
 
 
-//Session & nocache
+//Session, nocache & cookie
 app.use(nocache())
 app.use(session({
     secret:process.env.SESSION_SECRET,
@@ -35,7 +35,10 @@ app.use(session({
         collectionName:'sessions'
     }),
     cookie:{
-        maxAge:1000*60*60*24
+        maxAge:1000*60*60,
+        httpOnly:true,
+        secure:process.env.NODE_ENV,
+        sameSite:'lax'
     }
 }))
 

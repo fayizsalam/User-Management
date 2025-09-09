@@ -25,7 +25,7 @@ exports.postSignup = async (req, res) => {
         const user = new User({ name, email, password: hashedPassword, role:'user' })
         await user.save()
 
-        res.render('user/login')
+        res.render('user/login',{errors:''})
     } catch (err) {
         console.log(`Server Error,${err}`)
     }

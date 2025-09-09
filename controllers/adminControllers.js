@@ -107,10 +107,10 @@ exports.postAddUser = async (req, res) => {
     const { name, email, password } = req.body
     const errors = validationResult(req)
 
-    if (!errors.isEmpty()) {
-      req.flash('error_msg', errors.array()[0].msg);
-      return res.redirect('/admin/dashboard');
-    }
+    // if (!errors.isEmpty()) {
+    //   req.flash('error_msg', errors.array()[0].msg);
+    //   return res.redirect('/admin/dashboard');
+    // }
 
     const existUser = await User.findOne({ email })
     if (existUser) {
@@ -146,11 +146,12 @@ exports.postEditUser = async (req, res) => {
     await User.findByIdAndUpdate(req.params.id, updates)
 
     req.flash('success_msg', 'User updated successfully');
+
     res.redirect('/admin/dashboard')
 
   } catch (err) {
     console.error(err);
-    req.flash('error_msg', 'Error updating user');
+    req.flash('error_msg', 'Email id already exist');
     return res.redirect('/admin/dashboard');
   }
 }
@@ -163,7 +164,8 @@ exports.postDeleteUser = async (req, res) => {
     await User.findByIdAndDelete(userId)
 
     req.flash('success_msg', 'User Deleted Succesfully')
-    res.redirect('/admin/dashboard',{ errors: '' })
+    
+    res.redirect('/admin/dashboard')
   } catch (err) {
     console.error(err);
     req.flash('error_msg', 'User deleting failed')
