@@ -35,9 +35,9 @@ app.use(session({
         collectionName:'sessions'
     }),
     cookie:{
-        maxAge:1000*60*60,
+        maxAge:1000*60,
         httpOnly:true,
-        secure:process.env.NODE_ENV,
+        secure:process.env.NODE_ENV==='production',
         sameSite:'lax'
     }
 }))

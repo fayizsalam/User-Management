@@ -97,8 +97,15 @@ exports.getdashboard = async (req, res) => {
 
 //Admin Logout
 exports.getlogout = (req, res) => {
-  req.session.user = null
-  res.redirect('/admin/login')
+  req.session.destroy(err=>{
+    if(err){
+      console.log(err)
+      return res.redirect('/admin/dashboard')
+    }
+    res.clearCookie('connect.sid')
+    res.redirect('/admin/login')
+  })
+  
 }
 
 //Admin- Add-User
