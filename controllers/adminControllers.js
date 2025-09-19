@@ -88,6 +88,7 @@ exports.getdashboard = async (req, res) => {
       q: q, // pass query back to EJS for input value
       errors:''
     });
+    
   } catch (err) {
     console.error(err);
     res.status(500).send("Server Error");
